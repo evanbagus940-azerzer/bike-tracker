@@ -1,0 +1,142 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#18252b">
+
+<title>Bike Tracker</title>
+
+<!-- PWA MANIFEST -->
+<link rel="manifest" href="./manifest.json">
+
+<!-- MOBILE APP -->
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Bike Tracker">
+
+<!-- ICON -->
+<link rel="icon" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
+
+<!-- CSS -->
+<link rel="stylesheet" href="./style.css">
+
+<!-- MAP CSS -->
+<link rel="stylesheet"
+href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+</head>
+
+<body>
+
+<header>
+<h2>🚴 BIKE TRACKER</h2>
+<p>YOUR PERSONAL CYCLING COMPUTER</p>
+</header>
+
+<div class="stats">
+
+<div class="stat">
+<small>CURRENT SPEED</small>
+<h1 id="speed">0.0 km/h</h1>
+</div>
+
+<div class="stat">
+<small>AVERAGE SPEED</small>
+<h1 id="average">0.0 km/h</h1>
+</div>
+
+<div class="stat">
+<small>MAX SPEED</small>
+<h1 id="maxSpeed">0.0 km/h</h1>
+</div>
+
+<div class="stat">
+<small>DISTANCE</small>
+<h1 id="distance">0.00 km</h1>
+</div>
+
+<div class="stat">
+<small>DURATION</small>
+<h1 id="duration">00:00:00</h1>
+</div>
+
+<div class="stat">
+<small>ROUTE DISTANCE</small>
+<h1 id="routeDistance">0.00 km</h1>
+</div>
+
+</div>
+
+<div class="planner">
+
+<h3>📍 ROUTE PLANNER</h3>
+<p>Lokasi awal otomatis dari GPS HP.</p>
+
+<div id="destinations">
+<input class="destination"
+placeholder="Lokasi 1, contoh: Simpang Lima Semarang">
+</div>
+
+<button id="add">+ TAMBAH LOKASI</button>
+<button id="build">BUAT RUTE SEPEDA</button>
+
+<p id="routeStatus">Belum ada rute</p>
+<p id="nextStop">Tujuan berikutnya: -</p>
+
+</div>
+
+<div id="map"></div>
+
+<div class="info">
+<b>GPS INFORMATION</b>
+<p id="status">GPS belum aktif</p>
+<p id="accuracy">Akurasi: -</p>
+</div>
+
+<div class="buttons">
+<button id="start">MULAI</button>
+<button id="stop">SELESAI</button>
+<button id="reset">RESET</button>
+</div>
+
+<footer>
+BIKE TRACKER V1.0 • OPENSTREETMAP
+</footer>
+
+<!-- MAP JAVASCRIPT -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<!-- APP JAVASCRIPT -->
+<script src="./app.js"></script>
+
+<!-- SERVICE WORKER -->
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", async () => {
+    try {
+      const registration =
+        await navigator.serviceWorker.register(
+          "./service-worker.js"
+        );
+
+      console.log(
+        "Bike Tracker Service Worker aktif!",
+        registration.scope
+      );
+
+    } catch (error) {
+      console.error(
+        "Service Worker gagal:",
+        error
+      );
+    }
+  });
+}
+</script>
+
+</body>
+</html>

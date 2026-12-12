@@ -1,0 +1,257 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+  --bg: #101820;
+  --card: #1c2b31;
+  --card2: #263940;
+  --green: #65e6a4;
+  --muted: #a9b8b5;
+  --white: #f5faf7;
+  --red: #ff6262;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--white);
+  font-family: 'Inter', Arial, sans-serif;
+  padding-bottom: 25px;
+}
+
+/* HEADER */
+
+header {
+  background: #18252b;
+  padding: 25px 20px;
+  border-bottom: 1px solid #304039;
+}
+
+header h2 {
+  color: var(--green);
+  font-size: 23px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  margin: 0;
+}
+
+header p {
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 2px;
+  margin-top: 8px;
+}
+
+/* STATISTICS */
+
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  padding: 16px;
+}
+
+.stat {
+  background: var(--card);
+  border: 1px solid #2b403c;
+  border-radius: 15px;
+  padding: 17px 14px;
+  min-width: 0;
+}
+
+.stat:first-child {
+  grid-column: span 2;
+  background: linear-gradient(135deg,#203c34,#1c2b31);
+  border-color: #426c57;
+}
+
+.stat:first-child h1 {
+  color: var(--green);
+  font-size: 43px;
+}
+
+.stat small {
+  display: block;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.stat h1 {
+  color: var(--white);
+  font-size: 22px;
+  font-weight: 800;
+  margin: 12px 0 0;
+  overflow-wrap: anywhere;
+}
+
+/* ROUTE PLANNER */
+
+.planner {
+  background: var(--card);
+  margin: 0 16px 16px;
+  padding: 19px;
+  border-radius: 16px;
+  border: 1px solid #2b403c;
+}
+
+.planner h3 {
+  color: var(--green);
+  font-size: 17px;
+  margin: 0 0 8px;
+}
+
+.planner p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.destination {
+  display: block;
+  width: 100%;
+  padding: 15px;
+  margin: 12px 0;
+  background: var(--card2);
+  border: 1px solid #405650;
+  border-radius: 10px;
+  outline: none;
+  color: white;
+  font-family: inherit;
+  font-size: 13px;
+}
+
+.destination:focus {
+  border-color: var(--green);
+}
+
+.destination::placeholder {
+  color: #9aaba6;
+}
+
+/* BUTTONS */
+
+button {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .5px;
+  cursor: pointer;
+  background: var(--green);
+  color: #10251c;
+  margin-top: 8px;
+}
+
+button:active {
+  opacity: .75;
+  transform: scale(.98);
+}
+
+#add {
+  background: #354941;
+  color: var(--green);
+}
+
+#build {
+  background: var(--green);
+  color: #10251c;
+}
+
+/* MAP */
+
+#map {
+  height: 350px;
+  margin: 0 16px 16px;
+  border-radius: 16px;
+  border: 1px solid #405650;
+  overflow: hidden;
+  z-index: 1;
+}
+
+/* GPS INFO */
+
+.info {
+  background: var(--card);
+  border: 1px solid #2b403c;
+  border-radius: 15px;
+  margin: 16px;
+  padding: 18px;
+}
+
+.info b {
+  color: var(--green);
+  font-size: 14px;
+}
+
+.info p {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* CONTROL BUTTONS */
+
+.buttons {
+  display: flex;
+  gap: 9px;
+  padding: 0 16px;
+}
+
+.buttons button {
+  flex: 1;
+  padding: 16px 5px;
+}
+
+#start {
+  background: var(--green);
+  color: #10251c;
+}
+
+#stop {
+  background: #9e3d43;
+  color: white;
+}
+
+#reset {
+  background: #35434b;
+  color: white;
+}
+
+/* FOOTER */
+
+footer {
+  color: #72847d;
+  text-align: center;
+  padding: 25px 10px;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+/* MOBILE */
+
+@media(max-width:360px) {
+  .stats {
+    gap: 8px;
+    padding: 12px;
+  }
+
+  .stat {
+    padding: 13px 10px;
+  }
+
+  .stat h1 {
+    font-size: 19px;
+  }
+
+  .stat:first-child h1 {
+    font-size: 36px;
+  }
+}
